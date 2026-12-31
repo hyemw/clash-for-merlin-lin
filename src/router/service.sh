@@ -23,6 +23,12 @@ case "$ACTION" in
                 rm -rf "$DATA_DIR/proxy_providers" "$DATA_DIR/rule_providers" "$DATA_DIR/cache.db"
                 am_settings_set clash_import_url ""
                 exit 0 ;;
+            clashgueston)
+                gw=""; i=0; while [ $i -lt 10 ]; do gw=$(am_settings_get clash_guest_gw); [ -n "$gw" ] && break; i=$((i+1)); sleep 1; done; sh "$SCRIPT_DIR/guest.sh" on "$gw" >> "$RUNTIME_DIR/clash.log" 2>&1
+                exit $? ;;
+            clashguestoff)
+                sh "$SCRIPT_DIR/guest.sh" off >> "$RUNTIME_DIR/clash.log" 2>&1
+                exit $? ;;
             clashupdate)
                 sh "$SCRIPT_DIR/update.sh" >> "$RUNTIME_DIR/clash.log" 2>&1
                 exit $? ;;
@@ -102,6 +108,7 @@ if [ "$ACTION" = reconcile ]; then
     trap 'exit 1' HUP INT TERM
     [ ! -e "$CONTROL_DIR/storage-uninstalled" ] || exit 0
     restore_ui || { state ui-failed; exit 1; }
+    sh "$SCRIPT_DIR/guest.sh" apply > /dev/null 2>&1
     # Firmware cron lives in RAM; reinstall this job after every reboot.
     register_watch || { state scheduler-failed; exit 1; }
     if [ "$1" = boot ]; then rm -f "$RUNTIME_DIR/shutting-down" "$RUNTIME_DIR/ejecting"; fi

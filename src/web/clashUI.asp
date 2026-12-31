@@ -62,6 +62,16 @@ function initial(){ show_menu(); }
 <input type="radio" name="clash_on" id="on_yes" onclick="serviceAction('restart_clashstart')"> 是
 <input type="radio" name="clash_on" id="on_no" onclick="serviceAction('restart_clashstop')"> 否
 </td></tr>
+<tr><th>访客网络出口</th><td>
+<select id="guestmode" class="input_option" onchange="guestModeChange()">
+<option value="off">不开启（纯访客网络）</option>
+<option value="direct">主路由 Clash 直连</option>
+<option value="custom">旁路由代理（自定义 IP）</option>
+</select>
+<input type="text" id="guestgw" class="input_32_table" value="192.168.5.8" style="width:130px">
+<input type="button" class="button_gen" onclick="guestOn()" value="应用">
+&nbsp;<span id="guestcur" style="color:#FFCC00"></span>
+</td></tr>
 <tr><th>运行模式</th><td>
 <select id="mode" onchange="setMode(this.value)" class="input_option">
 <option value="rule">规则（分流）</option>
@@ -77,6 +87,7 @@ function initial(){ show_menu(); }
 <input type="button" class="button_gen" onclick="if(confirm('检查并更新到最新版本？配置和节点会保留。'))serviceAction('restart_clashupdate')" value="检查更新">
 &nbsp;<a id="zash" href="#" target="_blank">打开 zashboard 面板</a>
 </td></tr>
+<tr><th>使用说明</th><td>导入订阅后，设备代理填本机 IP，端口 7890。</td></tr>
 <tr><th>订阅链接</th><td>
 <input type="text" id="suburl" class="input_32_table" placeholder="https://…" style="width:70%">
 <input type="button" class="button_gen" onclick="importUrl()" value="导入订阅">
@@ -131,6 +142,26 @@ function submitAction(script, custom) {
 }
 
 function serviceAction(script) { submitAction(script, ''); }
+function guestModeChange() {
+  document.getElementById('guestgw').style.display =
+    document.getElementById('guestmode').value === 'custom' ? '' : 'none';
+}
+function guestOn() {
+  var mode = document.getElementById('guestmode').value;
+  if (mode === 'off' || mode === 'direct') { localStorage.setItem('clash_guest_mode', mode); serviceAction('restart_clashguestoff'); return; }
+  var gw = document.getElementById('guestgw').value.trim();
+  if (!/^192\.168\.\d+\.\d+$/.test(gw)) { msg('请输入旁路由 IP，如 192.168.5.8', false); return; }
+  document.getElementById('guestgw').value = gw;
+  localStorage.setItem('clash_guest_gw', gw); localStorage.setItem('clash_guest_mode','custom');
+  submitAction('restart_clashgueston', JSON.stringify({clash_guest_gw: gw}));
+}
+(function(){ var cs = {}; try { cs = <% get_custom_settings(); %>; } catch(e) {}
+  var gw = cs.clash_guest_gw || '';
+  var m = cs.clash_guest_mode || (gw ? 'custom' : 'off');
+  if (gw) document.getElementById('guestgw').value = gw;
+  document.getElementById('guestmode').value = m;
+  document.getElementById('guestcur').textContent = '当前：' + (m==='custom' ? '旁路由代理 ' + gw : m==='direct' ? '主路由 Clash 直连' : '不开启（纯访客网络）');
+  guestModeChange(); })();
 
 function importUrl() {
   var url = document.getElementById('suburl').value.trim();
