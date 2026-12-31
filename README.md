@@ -42,18 +42,14 @@ allow-lan、zashboard 面板），旧配置自动备份，导入后自动重启�
 前置：梅林固件（3006 系列实测 RT-BE86U 3006.102.10）、JFFS 自定义脚本已启用、
 SSH 已开启（系统管理 → 系统设置）。
 
-1. 下载 Release 里的安装包，解压
-2. 把 mihomo 内核（arm64 的 .gz，文件名需含 `-arm64-`）和安装包传到路由器 /tmp
-3. SSH 登录路由器执行：
+SSH 登录路由器，一条命令（安装包已含 mihomo 内核）：
 
 ```sh
-cd /tmp/clash-for-merlin-lin
-sh src/router/install.sh --mode jffs --no-dashboard \
-  --binary /tmp/mihomo-arm64-v1.19.21.gz --yes --start
+curl -L https://github.com/hyemw/clash-for-merlin-lin/releases/download/v1.1.0/clash-for-merlin-lin-v1.1.0-final.tar.gz | tar xz -C /tmp && sh /tmp/install-one.sh
 ```
 
-4. 打开后台左侧「VPN → Clash」，粘贴订阅链接点导入
-5. 设备代理填 `路由器IP:7890`，选节点点「打开 zashboard 面板」
+打开后台左侧「VPN → Clash」，粘贴订阅链接点导入
+设备代理填本机 IP，端口 7890，选节点点「打开 zashboard 面板」
 
 卸载：`sh /jffs/addons/clash_for_merlin/storage-manager/uninstall.sh --yes`
 
