@@ -15,7 +15,7 @@ tag=$(printf '%s' "$api" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -
 [ -n "$tag" ] || fail "没有找到发布版本"
 if [ "$tag" = "$cur" ]; then say "已是最新版本 $cur"; exit 0; fi
 say "发现新版本 $tag，正在下载……"
-url="https://github.com/$REPO/releases/download/$tag/clash-for-merlin-lin.tar.gz"
+url="https://codeload.github.com/$REPO/tar.gz/refs/tags/$tag"
 curl -fsSL -m 120 -o "$TMP/pkg.tar.gz" "$url" || fail "下载更新包失败"
 tar xzf "$TMP/pkg.tar.gz" -C "$TMP" || fail "更新包解压失败"
 src=$(find "$TMP" -type d -name router | head -1)
