@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Clash for Merlin（Lin 极简版）">
+  <rect width="1280" height="360" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="1279" height="359" fill="none" stroke="#e6e8eb"/>
+  <!-- icon -->
+  <g transform="translate(72,64) scale(0.375)">
+    <rect x="16" y="16" width="480" height="480" rx="112" fill="#ffffff" stroke="#e6e8eb" stroke-width="8"/>
+    <path d="M128 352 L256 176 L384 352" fill="none" stroke="#c9ccd4" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="128" cy="352" r="36" fill="#ffffff" stroke="#111318" stroke-width="22"/>
+    <circle cx="384" cy="352" r="36" fill="#ffffff" stroke="#111318" stroke-width="22"/>
+    <circle cx="256" cy="176" r="48" fill="#5e6ad2"/>
+    <circle cx="256" cy="176" r="18" fill="#ffffff"/>
+  </g>
+  <text x="292" y="104" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#62666d">ASUSWRT-MERLIN · MIHOMO</text>
+  <text x="288" y="168" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="54" font-weight="700" letter-spacing="-1" fill="#111318">Clash for Merlin</text>
+  <text x="292" y="214" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" fill="#3c4048">Lin 极简版 · 一屏完成订阅导入</text>
+  <text x="292" y="256" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" fill="#62666d">不用 U 盘 · 装在 JFFS · 零常驻内存</text>
+
+  <!-- UI sketch, elements as in the real page -->
+  <g font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="820" y="56" width="388" height="248" rx="12" fill="#f6f7f7" stroke="#e6e8eb"/>
+    <text x="852" y="100" font-size="16" font-weight="600" fill="#111318">VPN → Clash</text>
+    <rect x="852" y="120" width="240" height="40" rx="8" fill="#ffffff" stroke="#e6e8eb"/>
+    <text x="868" y="146" font-size="15" fill="#62666d">粘贴订阅链接…</text>
+    <rect x="1104" y="120" width="72" height="40" rx="8" fill="#5e6ad2"/>
+    <text x="1124" y="146" font-size="15" font-weight="600" fill="#ffffff">导入</text>
+    <line x1="852" y1="188" x2="1176" y2="188" stroke="#e6e8eb"/>
+    <circle cx="862" cy="220" r="6" fill="#27a644"/>
+    <text x="880" y="226" font-size="16" fill="#3c4048">运行中 · 节点已导入</text>
+    <text x="852" y="262" font-size="16" fill="#62666d">模式：规则 / 全局 / 直连</text>
+  </g>
+</svg>
